@@ -1,0 +1,2 @@
+[worker 1] joined
+[worker 1] finished: executed=144 compute=192 ms idle=18734 ms retx=40

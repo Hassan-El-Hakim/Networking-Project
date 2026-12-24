@@ -1,0 +1,51 @@
+baseline         Baseline (LAN): no impairment
+worker_crash     Worker Crash: hard-kill worker 1 mid-run (SIGKILL)
+severe_loss      Severe Loss: netem loss 10% (both directions)
+    sudo tc qdisc add dev lo root netem loss 10%
+    proxy: python netem_proxy.py --up-loss 10 --down-loss 10
+delayed_acks     Delayed ACKs: netem delay 150ms on hub outbound
+    sudo tc qdisc add dev lo root handle 1: prio
+    sudo tc qdisc add dev lo parent 1:3 handle 30: netem delay 150ms
+    sudo tc filter add dev lo protocol ip parent 1:0 prio 3 u32 match ip sport 9000 0xffff flowid 1:3
+    proxy: python netem_proxy.py --down-delay 150
+robustness       Extra: loss 5% + duplicate 5% + corrupt 2% (both directions)
+    sudo tc qdisc add dev lo root netem loss 5% duplicate 5% corrupt 2%
+    proxy: python netem_proxy.py --up-loss 5 --up-dup 5 --up-corrupt 2 --down-loss 5 --down-dup 5 --down-corrupt 2
+baseline_direct  Reference: baseline on direct loopback (no proxy/tc)
+severe_loss_sw   Ablation: severe loss with Phase-1 stop-and-wait workers
+    sudo tc qdisc add dev lo root netem loss 10%
+    proxy: python netem_proxy.py --up-loss 10 --down-loss 10
+rto_100ms        Timeout study: 10% loss, hub min-RTO 100 ms
+    sudo tc qdisc add dev lo root netem loss 10%
+    proxy: python netem_proxy.py --up-loss 10 --down-loss 10
+rto_200ms        Timeout study: 10% loss, hub min-RTO 200 ms
+    sudo tc qdisc add dev lo root netem loss 10%
+    proxy: python netem_proxy.py --up-loss 10 --down-loss 10
+rto_400ms        Timeout study: 10% loss, hub min-RTO 400 ms
+    sudo tc qdisc add dev lo root netem loss 10%
+    proxy: python netem_proxy.py --up-loss 10 --down-loss 10
+rto_800ms        Timeout study: 10% loss, hub min-RTO 800 ms
+    sudo tc qdisc add dev lo root netem loss 10%
+    proxy: python netem_proxy.py --up-loss 10 --down-loss 10
+sweep_loss_00    Loss sweep: netem loss 0%
+sweep_loss_02    Loss sweep: netem loss 2%
+    sudo tc qdisc add dev lo root netem loss 2%
+    proxy: python netem_proxy.py --up-loss 2 --down-loss 2
+sweep_loss_05    Loss sweep: netem loss 5%
+    sudo tc qdisc add dev lo root netem loss 5%
+    proxy: python netem_proxy.py --up-loss 5 --down-loss 5
+sweep_loss_10    Loss sweep: netem loss 10%
+    sudo tc qdisc add dev lo root netem loss 10%
+    proxy: python netem_proxy.py --up-loss 10 --down-loss 10
+sweep_loss_15    Loss sweep: netem loss 15%
+    sudo tc qdisc add dev lo root netem loss 15%
+    proxy: python netem_proxy.py --up-loss 15 --down-loss 15
+sweep_loss_20    Loss sweep: netem loss 20%
+    sudo tc qdisc add dev lo root netem loss 20%
+    proxy: python netem_proxy.py --up-loss 20 --down-loss 20
+
+# ---- manual use (Linux, root) ----
+# apply:   sudo ./netem_apply.sh severe_loss | delayed_acks | loss <pct> | robustness
+# remove:  sudo ./netem_clear.sh        (= sudo tc qdisc del dev lo root)
+# capture: sudo tcpdump -i lo -U -w capture.pcap udp and port 9000
+# Windows development alternative: Clumsy (https://jagt.github.io/clumsy/) or netem_proxy.py

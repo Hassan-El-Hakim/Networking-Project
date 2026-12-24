@@ -1,0 +1,35 @@
+{
+ "config": {
+  "up": {
+   "loss": 10.0,
+   "delay": 0.0,
+   "jitter": 0.0,
+   "dup": 0.0,
+   "corrupt": 0.0
+  },
+  "down": {
+   "loss": 10.0,
+   "delay": 0.0,
+   "jitter": 0.0,
+   "dup": 0.0,
+   "corrupt": 0.0
+  }
+ },
+ "seed": 1005,
+ "stats": {
+  "up": {
+   "rx": 1359,
+   "dropped": 149,
+   "delivered": 1210,
+   "duplicated": 0,
+   "corrupted": 0
+  },
+  "down": {
+   "rx": 2376,
+   "dropped": 242,
+   "delivered": 2134,
+   "duplicated": 0,
+   "corrupted": 0
+  }
+ }
+}

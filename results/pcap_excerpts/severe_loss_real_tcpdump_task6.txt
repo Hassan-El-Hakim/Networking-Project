@@ -1,0 +1,6 @@
+   520.360 ms  127.0.0.1:9000 -> 127.0.0.1:51265  TASK_DISPATCH worker=2 task=6 attempt=1 flags=[] len=30 seed=42 start=12000 count=2000 bits=12
+   520.416 ms  127.0.0.1:9100 -> 127.0.0.1:59866  TASK_DISPATCH worker=2 task=6 attempt=1 flags=[] len=30 seed=42 start=12000 count=2000 bits=12
+   522.575 ms  127.0.0.1:59866 -> 127.0.0.1:9100  TASK_RESULT   worker=2 task=6 attempt=1 flags=[] len=26 found=1 nonce=13026 hashes=1027
+   522.598 ms  127.0.0.1:51265 -> 127.0.0.1:9000  TASK_RESULT   worker=2 task=6 attempt=1 flags=[] len=26 found=1 nonce=13026 hashes=1027
+   522.634 ms  127.0.0.1:9000 -> 127.0.0.1:51265  ACK_RESULT    worker=2 task=6 attempt=1 flags=[] len=13
+   522.671 ms  127.0.0.1:9100 -> 127.0.0.1:59866  ACK_RESULT    worker=2 task=6 attempt=1 flags=[] len=13

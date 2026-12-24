@@ -1,0 +1,6 @@
+[server] listening on 0.0.0.0:9000, waiting for 4 workers
+[server] worker 2 joined from 127.0.0.1:46312
+[server] worker 3 joined from 127.0.0.1:60467
+[server] worker 1 joined from 127.0.0.1:53290
+[server] worker 4 joined from 127.0.0.1:48528
+[server] done: 1000/1000 tasks in 12.126 s | reassigned_tasks=124 redispatch_events=142 max_per_task=3 duplicates_dropped=128 timeouts=148

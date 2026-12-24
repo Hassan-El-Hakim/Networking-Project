@@ -1,0 +1,10 @@
+Task 1 in rep1_seed42_20261221-200910
+    0.000 ms  [pcap ] H->W  TASK_DISPATCH worker=3 task=1 attempt=1 flags=[] len=30 seed=42 start=2000 count=2000 bits=12
+    2.553 ms  [wkr  ] EVENT EXEC worker=3 attempt=1 1.072 ms
+    5.488 ms  [netem] W->H  TASK_RESULT   worker=3  ** DROPPED by netem **
+  208.190 ms  [hub  ] EVENT TIMEOUT worker=3 attempt=1 rto_now=0.400
+  208.459 ms  [hub  ] EVENT REDISPATCH worker=4 attempt=2 dispatch #2, earlier workers=3
+  208.606 ms  [netem] H->W  TASK_DISPATCH worker=4  ** DROPPED by netem **
+  208.819 ms  [pcap ] W->H  TASK_RESULT   worker=3 task=1 attempt=1 flags=[RETX] len=26 found=1 nonce=3116 hashes=1117
+  208.880 ms  [pcap ] H->W  ACK_RESULT    worker=3 task=1 attempt=1 flags=[] len=13
+  208.905 ms  [wkr  ] EVENT RETX worker=3 attempt=1 try 2

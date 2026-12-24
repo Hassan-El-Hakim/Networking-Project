@@ -1,0 +1,8 @@
+Task 407 in rep1_seed42_20261221-200804
+    0.000 ms  [pcap ] H->W  TASK_DISPATCH worker=1 task=407 attempt=1 flags=[] len=30 seed=42 start=814000 count=2000 bits=12
+  201.988 ms  [hub  ] EVENT TIMEOUT worker=1 attempt=1 rto_now=0.400
+  202.039 ms  [hub  ] EVENT REDISPATCH worker=4 attempt=2 dispatch #2, earlier workers=1
+  202.194 ms  [pcap ] H->W  TASK_DISPATCH worker=4 task=407 attempt=2 flags=[] len=30 seed=42 start=814000 count=2000 bits=12
+  208.682 ms  [wkr  ] EVENT EXEC worker=4 attempt=2 6.322 ms
+  208.744 ms  [pcap ] W->H  TASK_RESULT   worker=4 task=407 attempt=2 flags=[] len=26 found=0 nonce=0 hashes=2000
+  208.853 ms  [pcap ] H->W  ACK_RESULT    worker=4 task=407 attempt=2 flags=[] len=13

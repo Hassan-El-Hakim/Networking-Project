@@ -1,0 +1,134 @@
+== baseline  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=1.884s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep2  PASS   time=1.436s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep3  PASS   time=1.656s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep4  PASS   time=1.637s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep5  PASS   time=1.174s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+        criterion: all 1000 tasks completed (1000)
+        criterion: every task result registered exactly once
+        criterion: zero duplicate executions (0)
+        criterion: no duplicates dropped / no reassignment
+== baseline_direct  (backend=none, 5 runs) ==
+  rep1  PASS   time=1.192s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep2  PASS   time=1.080s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep3  PASS   time=1.375s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep4  PASS   time=1.618s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep5  PASS   time=1.128s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+        criterion: all 1000 tasks completed (1000)
+        criterion: every task result registered exactly once
+        criterion: zero duplicate executions (0)
+        criterion: no duplicates dropped / no reassignment
+== delayed_acks  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=38.658s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep2  PASS   time=38.791s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep3  PASS   time=38.623s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep4  PASS   time=38.737s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep5  PASS   time=38.906s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+        criterion: all 1000 tasks completed (1000)
+        criterion: every task result registered exactly once
+        criterion: no worker gave up retransmitting
+        criterion: retransmissions bounded (max 1 transmissions of one result)
+        criterion: all workers exited cleanly (4 summaries)
+== robustness  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=6.356s  reassigned=78  dup_dropped=116  timeouts=79  dup_exec=4
+  rep2  PASS   time=6.171s  reassigned=70  dup_dropped=118  timeouts=78  dup_exec=5
+  rep3  PASS   time=7.366s  reassigned=72  dup_dropped=127  timeouts=85  dup_exec=9
+  rep4  PASS   time=6.042s  reassigned=66  dup_dropped=126  timeouts=73  dup_exec=8
+  rep5  PASS   time=8.005s  reassigned=85  dup_dropped=130  timeouts=93  dup_exec=10
+        criterion: all 1000 tasks completed (1000)
+        criterion: every task result registered exactly once
+        criterion: corrupted datagrams detected by checksum (17 bad_packets)
+== rto_100ms  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=7.343s  reassigned=139  dup_dropped=140  timeouts=170  dup_exec=36
+  rep2  PASS   time=8.142s  reassigned=143  dup_dropped=168  timeouts=189  dup_exec=48
+  rep3  PASS   time=6.442s  reassigned=121  dup_dropped=145  timeouts=159  dup_exec=36
+  rep4  PASS   time=7.099s  reassigned=139  dup_dropped=159  timeouts=182  dup_exec=47
+  rep5  PASS   time=8.105s  reassigned=151  dup_dropped=174  timeouts=195  dup_exec=54
+== rto_200ms  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=10.076s  reassigned=96  dup_dropped=125  timeouts=109  dup_exec=11
+  rep2  PASS   time=11.279s  reassigned=125  dup_dropped=135  timeouts=137  dup_exec=19
+  rep3  PASS   time=10.491s  reassigned=112  dup_dropped=113  timeouts=129  dup_exec=14
+  rep4  PASS   time=11.351s  reassigned=100  dup_dropped=124  timeouts=125  dup_exec=14
+  rep5  PASS   time=11.843s  reassigned=116  dup_dropped=119  timeouts=135  dup_exec=13
+== rto_400ms  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=16.631s  reassigned=96  dup_dropped=106  timeouts=107  dup_exec=3
+  rep2  PASS   time=18.922s  reassigned=110  dup_dropped=127  timeouts=123  dup_exec=7
+  rep3  PASS   time=17.286s  reassigned=105  dup_dropped=94  timeouts=115  dup_exec=1
+  rep4  PASS   time=15.745s  reassigned=96  dup_dropped=119  timeouts=110  dup_exec=6
+  rep5  PASS   time=20.317s  reassigned=109  dup_dropped=129  timeouts=129  dup_exec=9
+== rto_800ms  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=26.357s  reassigned=94  dup_dropped=107  timeouts=101  dup_exec=1
+  rep2  PASS   time=37.042s  reassigned=118  dup_dropped=103  timeouts=135  dup_exec=3
+  rep3  PASS   time=28.019s  reassigned=99  dup_dropped=107  timeouts=106  dup_exec=3
+  rep4  PASS   time=27.311s  reassigned=90  dup_dropped=124  timeouts=99  dup_exec=4
+  rep5  PASS   time=30.969s  reassigned=103  dup_dropped=107  timeouts=118  dup_exec=2
+== severe_loss  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=9.852s  reassigned=99  dup_dropped=121  timeouts=113  dup_exec=9
+  rep2  PASS   time=12.126s  reassigned=124  dup_dropped=128  timeouts=148  dup_exec=21
+  rep3  PASS   time=10.417s  reassigned=112  dup_dropped=126  timeouts=124  dup_exec=17
+  rep4  PASS   time=10.580s  reassigned=109  dup_dropped=117  timeouts=124  dup_exec=13
+  rep5  PASS   time=11.077s  reassigned=109  dup_dropped=134  timeouts=126  dup_exec=17
+        criterion: all 1000 tasks completed (1000)
+        criterion: every task result registered exactly once
+        criterion: duplicate-suppression triggered (121 dropped, none counted twice)
+== severe_loss_sw  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=15.484s  reassigned=129  dup_dropped=116  timeouts=149  dup_exec=12
+  rep2  PASS   time=20.708s  reassigned=141  dup_dropped=148  timeouts=176  dup_exec=19
+  rep3  PASS   time=18.405s  reassigned=144  dup_dropped=107  timeouts=177  dup_exec=7
+  rep4  PASS   time=19.099s  reassigned=138  dup_dropped=115  timeouts=173  dup_exec=12
+  rep5  PASS   time=23.694s  reassigned=157  dup_dropped=136  timeouts=192  dup_exec=20
+== sweep_loss_00  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=1.290s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep2  PASS   time=1.201s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep3  PASS   time=1.384s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep4  PASS   time=1.526s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+  rep5  PASS   time=1.489s  reassigned=0  dup_dropped=0  timeouts=0  dup_exec=0
+== sweep_loss_02  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=2.359s  reassigned=20  dup_dropped=14  timeouts=21  dup_exec=1
+  rep2  PASS   time=2.653s  reassigned=25  dup_dropped=32  timeouts=26  dup_exec=3
+  rep3  PASS   time=2.076s  reassigned=15  dup_dropped=19  timeouts=15  dup_exec=0
+  rep4  PASS   time=2.276s  reassigned=14  dup_dropped=10  timeouts=15  dup_exec=0
+  rep5  PASS   time=2.507s  reassigned=20  dup_dropped=21  timeouts=20  dup_exec=0
+== sweep_loss_05  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=4.296s  reassigned=43  dup_dropped=49  timeouts=48  dup_exec=3
+  rep2  PASS   time=5.443s  reassigned=54  dup_dropped=69  timeouts=56  dup_exec=3
+  rep3  PASS   time=4.389s  reassigned=47  dup_dropped=60  timeouts=49  dup_exec=5
+  rep4  PASS   time=4.818s  reassigned=47  dup_dropped=37  timeouts=53  dup_exec=3
+  rep5  PASS   time=5.503s  reassigned=52  dup_dropped=66  timeouts=56  dup_exec=2
+== sweep_loss_10  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=9.411s  reassigned=93  dup_dropped=114  timeouts=110  dup_exec=8
+  rep2  PASS   time=11.287s  reassigned=105  dup_dropped=137  timeouts=128  dup_exec=12
+  rep3  PASS   time=10.813s  reassigned=105  dup_dropped=121  timeouts=127  dup_exec=17
+  rep4  PASS   time=10.727s  reassigned=101  dup_dropped=120  timeouts=119  dup_exec=12
+  rep5  PASS   time=13.394s  reassigned=113  dup_dropped=134  timeouts=131  dup_exec=17
+== sweep_loss_15  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=17.508s  reassigned=137  dup_dropped=206  timeouts=175  dup_exec=19
+  rep2  PASS   time=20.307s  reassigned=172  dup_dropped=220  timeouts=212  dup_exec=30
+  rep3  PASS   time=21.009s  reassigned=173  dup_dropped=215  timeouts=213  dup_exec=30
+  rep4  PASS   time=19.908s  reassigned=167  dup_dropped=200  timeouts=199  dup_exec=27
+  rep5  PASS   time=20.279s  reassigned=158  dup_dropped=210  timeouts=212  dup_exec=22
+== sweep_loss_20  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=32.268s  reassigned=237  dup_dropped=293  timeouts=320  dup_exec=45
+  rep2  PASS   time=32.385s  reassigned=241  dup_dropped=339  timeouts=323  dup_exec=45
+  rep3  PASS   time=37.175s  reassigned=263  dup_dropped=303  timeouts=355  dup_exec=49
+  rep4  PASS   time=33.183s  reassigned=228  dup_dropped=271  timeouts=310  dup_exec=50
+  rep5  PASS   time=30.252s  reassigned=242  dup_dropped=322  timeouts=316  dup_exec=54
+== worker_crash  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=1.512s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep2  PASS   time=1.161s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep3  PASS   time=1.177s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep4  PASS   time=1.194s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep5  PASS   time=1.354s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+        criterion: all 1000 tasks completed (1000)
+        criterion: every task result registered exactly once
+        criterion: worker 1 hard-killed mid-run
+        criterion: pending task(s) reassigned to workers 2/3/4 (2)
+        criterion: hub detected the timeout (201.6 ms after kill)
+== worker_crash_dead  (backend=proxy, 5 runs) ==
+  rep1  PASS   time=7.119s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep2  PASS   time=7.090s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep3  PASS   time=7.069s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep4  PASS   time=7.146s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+  rep5  PASS   time=7.182s  reassigned=2  dup_dropped=0  timeouts=2  dup_exec=0
+
+TOTAL: 90 / 90 runs passed their acceptance criteria
