@@ -1,4 +1,5 @@
 """Shared helpers for RJDAP v1 (Reliable Job Dispatch & Aggregation Protocol).
+Phase 2: wire format unchanged; added RtoEstimator (shared by hub and workers).
 
 Header layout (13 bytes, network byte order, struct format "!BBHIBHH"):
   byte 0      : Version (high 4 bits) | MsgType (low 4 bits)
@@ -10,6 +11,7 @@ Header layout (13 bytes, network byte order, struct format "!BBHIBHH"):
   bytes 11-12 : Payload_Checksum (folded CRC-32 over header + payload)
 """
 import csv
+import threading
 import os
 import struct
 import time
@@ -36,6 +38,36 @@ FLAG_RETX = 0x04      # worker -> server: this TASK_RESULT is a retransmission
 
 DISPATCH_FMT = "!IQIB"   # seed, start, count, difficulty_bits   (17 bytes)
 RESULT_FMT = "!BQI"      # found, nonce, hashes_done             (13 bytes)
+
+
+RESULT_LEN = struct.calcsize(RESULT_FMT)     # 13
+DISPATCH_LEN = struct.calcsize(DISPATCH_FMT) # 17
+
+
+class RtoEstimator:
+    """RFC 6298-style retransmission timer with Karn-safe sampling.
+
+    RTO = SRTT + max(G, 4*RTTVAR), clamped to [lo, hi]; doubled on every timeout
+    (exponential back-off, persists until the next unambiguous sample) and recomputed
+    from that sample.  G is the clock granularity (RFC 6298 section 2).
+    """
+
+    def __init__(self, init, lo, hi, gran=0.02):
+        self.srtt = None
+        self.rttvar = None
+        self.lo, self.hi, self.gran = lo, hi, gran
+        self.rto = max(lo, min(hi, init))
+
+    def sample(self, rtt):
+        if self.srtt is None:
+            self.srtt, self.rttvar = rtt, rtt / 2
+        else:
+            self.rttvar = 0.75 * self.rttvar + 0.25 * abs(self.srtt - rtt)
+            self.srtt = 0.875 * self.srtt + 0.125 * rtt
+        self.rto = max(self.lo, min(self.hi, self.srtt + max(self.gran, 4 * self.rttvar)))
+
+    def backoff(self):
+        self.rto = min(self.hi, self.rto * 2)
 
 
 def checksum(data):
@@ -76,15 +108,18 @@ class PacketLog:
         folder = os.path.dirname(path)
         if folder:
             os.makedirs(folder, exist_ok=True)
+        self._lock = threading.Lock()       # worker logs from 2 threads
         self.file = open(path, "w", newline="")
         self.writer = csv.writer(self.file)
         self.writer.writerow(["timestamp", "direction", "type", "worker_id",
                               "task_id", "attempt", "bytes", "note"])
 
     def log(self, direction, name, worker_id, task_id, attempt, size, note=""):
-        self.writer.writerow([f"{time.time():.6f}", direction, name, worker_id,
-                              task_id, attempt, size, note])
-        self.file.flush()
+        with self._lock:
+            self.writer.writerow([f"{time.time():.6f}", direction, name, worker_id,
+                                  task_id, attempt, size, note])
+            self.file.flush()
 
     def close(self):
-        self.file.close()
+        with self._lock:
+            self.file.close()
