@@ -1,0 +1,14 @@
+<section id="header">
+<h2>A 13-byte header: every field earns its bits</h2>
+<table>
+<tr><th>Field</th><th>Bits</th><th>Why this size</th></tr>
+<tr><td>Version / Type</td><td>4 + 4</td><td>16 versions and 5 message types share one byte</td></tr>
+<tr><td>Flags</td><td>8</td><td>JOIN_OK, DONE, RETX ride on existing messages</td></tr>
+<tr><td>Worker_ID</td><td>16</td><td>65,535 workers is far beyond any fleet</td></tr>
+<tr><td>Task_ID</td><td>32</td><td>De-duplication key; cannot wrap in a job</td></tr>
+<tr><td>Attempt_Num</td><td>8</td><td>Echoed back, so timers use clean samples only</td></tr>
+<tr><td>Payload_Length</td><td>16</td><td>Must match the datagram, or it is dropped</td></tr>
+<tr><td>Payload_Checksum</td><td>16</td><td>Folded CRC-32: all 240 single-bit errors caught</td></tr>
+</table>
+<aside>Walk through the header top to bottom. Stress Attempt_Num and the RETX flag: they let the retransmission timers ignore ambiguous round trips (Karn's rule). Largest message is 30 bytes, so no fragmentation.</aside>
+</section>

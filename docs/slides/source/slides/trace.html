@@ -1,0 +1,7 @@
+<section id="trace" class="dark">
+<h2>Recovery in the capture: a lost ACK</h2>
+<p class="mono">0.000 ms  H→W  TASK_DISPATCH  task=13 attempt=1<br>1.294 ms  W→H  TASK_RESULT    task=13 attempt=1<br>1.348 ms  H→W  ACK_RESULT     <span class="bad">** DROPPED by netem **</span><br>109.111 ms  W→H  TASK_RESULT    task=13 attempt=1 <span class="bad">[RETX]</span><br>109.287 ms  H→W  ACK_RESULT     task=13 attempt=1</p>
+<p>The worker's timer fires after 108 ms and resends with the RETX flag. The hub sees Task_ID 13 is already complete, re-ACKs and counts one duplicate. Registered once, computed once.</p>
+<p class="small">Source: results/pcap_excerpts, severe_loss run 1 (pcap plus drop log)</p>
+<aside>Show this live in Wireshark with rjdap.lua if time allows. Point at the missing ACK, the RETX flag, and the final ACK. Also mention reordering: every datagram is self-describing and keyed by Task_ID and Attempt, so order does not matter.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="results">
+<h2>Result: all 90 runs passed</h2>
+<table>
+<tr><th>Scenario</th><th>Median time</th><th>Reassigned</th><th>Duplicates dropped</th></tr>
+<tr><td>Baseline</td><td>1.64 s (1.17–1.88)</td><td>0</td><td>0</td></tr>
+<tr><td>Worker crash</td><td>1.19 s (1.16–1.51)</td><td>2</td><td>0</td></tr>
+<tr><td>10 % loss</td><td>10.6 s (9.9–12.1)</td><td>109</td><td>126</td></tr>
+<tr><td>Delayed ACKs 150 ms</td><td>38.7 s (38.6–38.9)</td><td>0</td><td>0</td></tr>
+</table>
+<img src="/_blob/1ba9239e46b8b6edf6436f5265f0a100" alt="Four panels comparing completion time, reassigned tasks, duplicates dropped and worker idle time across the four required scenarios" width="1100" height="330" style="object-fit:contain;margin-top:24px">
+<aside>Every run completed 1,000 of 1,000 tasks with each result registered once. The baseline spread is single-CPU scheduling noise. The crash was detected about 200 ms after the kill; the long variant shows the hub declaring the worker dead 3.0 s later.</aside>
+</section>

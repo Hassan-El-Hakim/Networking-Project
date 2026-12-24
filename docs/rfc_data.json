@@ -1,0 +1,1068 @@
+{
+ "baseline": {
+  "total_completion_time_s": [
+   1.174,
+   1.637,
+   1.884
+  ],
+  "reassigned_task_count": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "duplicate_results_dropped": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worker_idle_time_ms_mean": [
+   834.2,
+   1063.2,
+   1234.5
+  ],
+  "duplicate_executions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timeouts": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "result_retransmissions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "redispatch_events": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dispatches_total": [
+   1000.0,
+   1000.0,
+   1000.0
+  ]
+ },
+ "baseline_direct": {
+  "total_completion_time_s": [
+   1.08,
+   1.192,
+   1.618
+  ],
+  "reassigned_task_count": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "duplicate_results_dropped": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worker_idle_time_ms_mean": [
+   736.7,
+   809.9,
+   1024.5
+  ],
+  "duplicate_executions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timeouts": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "result_retransmissions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "redispatch_events": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dispatches_total": [
+   1000.0,
+   1000.0,
+   1000.0
+  ]
+ },
+ "worker_crash": {
+  "total_completion_time_s": [
+   1.161,
+   1.194,
+   1.512
+  ],
+  "reassigned_task_count": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "duplicate_results_dropped": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worker_idle_time_ms_mean": [
+   609.4,
+   619.8,
+   786.1
+  ],
+  "duplicate_executions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timeouts": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "result_retransmissions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "redispatch_events": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "dispatches_total": [
+   1002.0,
+   1002.0,
+   1002.0
+  ]
+ },
+ "worker_crash_dead": {
+  "total_completion_time_s": [
+   7.069,
+   7.119,
+   7.182
+  ],
+  "reassigned_task_count": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "duplicate_results_dropped": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worker_idle_time_ms_mean": [
+   242.9,
+   249.7,
+   283.6
+  ],
+  "duplicate_executions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timeouts": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "result_retransmissions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "redispatch_events": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "dispatches_total": [
+   1002.0,
+   1002.0,
+   1002.0
+  ]
+ },
+ "severe_loss": {
+  "total_completion_time_s": [
+   9.852,
+   10.58,
+   12.126
+  ],
+  "reassigned_task_count": [
+   99.0,
+   109.0,
+   124.0
+  ],
+  "duplicate_results_dropped": [
+   117.0,
+   126.0,
+   134.0
+  ],
+  "worker_idle_time_ms_mean": [
+   9891.7,
+   10311.0,
+   12185.0
+  ],
+  "duplicate_executions": [
+   9.0,
+   17.0,
+   21.0
+  ],
+  "timeouts": [
+   113.0,
+   124.0,
+   148.0
+  ],
+  "result_retransmissions": [
+   223.0,
+   237.0,
+   259.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   4.0,
+   4.0,
+   6.0
+  ],
+  "redispatch_events": [
+   110.0,
+   122.0,
+   142.0
+  ],
+  "dispatches_total": [
+   1110.0,
+   1122.0,
+   1142.0
+  ]
+ },
+ "delayed_acks": {
+  "total_completion_time_s": [
+   38.623,
+   38.737,
+   38.906
+  ],
+  "reassigned_task_count": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "duplicate_results_dropped": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worker_idle_time_ms_mean": [
+   38217.6,
+   38317.0,
+   38470.9
+  ],
+  "duplicate_executions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timeouts": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "result_retransmissions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "redispatch_events": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dispatches_total": [
+   1000.0,
+   1000.0,
+   1000.0
+  ]
+ },
+ "robustness": {
+  "total_completion_time_s": [
+   6.042,
+   6.356,
+   8.005
+  ],
+  "reassigned_task_count": [
+   66.0,
+   72.0,
+   85.0
+  ],
+  "duplicate_results_dropped": [
+   116.0,
+   126.0,
+   130.0
+  ],
+  "worker_idle_time_ms_mean": [
+   5583.7,
+   6456.1,
+   7703.6
+  ],
+  "duplicate_executions": [
+   4.0,
+   8.0,
+   10.0
+  ],
+  "timeouts": [
+   73.0,
+   79.0,
+   93.0
+  ],
+  "result_retransmissions": [
+   121.0,
+   142.0,
+   161.0
+  ],
+  "bad_packets": [
+   17.0,
+   26.0,
+   28.0
+  ],
+  "max_transmissions_per_result": [
+   3.0,
+   4.0,
+   5.0
+  ],
+  "redispatch_events": [
+   72.0,
+   79.0,
+   91.0
+  ],
+  "dispatches_total": [
+   1072.0,
+   1079.0,
+   1091.0
+  ]
+ },
+ "severe_loss_sw": {
+  "total_completion_time_s": [
+   15.484,
+   19.099,
+   23.694
+  ],
+  "reassigned_task_count": [
+   129.0,
+   141.0,
+   157.0
+  ],
+  "duplicate_results_dropped": [
+   107.0,
+   116.0,
+   148.0
+  ],
+  "worker_idle_time_ms_mean": [
+   15576.2,
+   18785.2,
+   23367.3
+  ],
+  "duplicate_executions": [
+   7.0,
+   12.0,
+   20.0
+  ],
+  "timeouts": [
+   149.0,
+   176.0,
+   192.0
+  ],
+  "result_retransmissions": [
+   214.0,
+   232.0,
+   261.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   5.0,
+   5.0,
+   7.0
+  ],
+  "redispatch_events": [
+   148.0,
+   166.0,
+   187.0
+  ],
+  "dispatches_total": [
+   1148.0,
+   1166.0,
+   1187.0
+  ]
+ },
+ "rto_100ms": {
+  "total_completion_time_s": [
+   6.442,
+   7.343,
+   8.142
+  ],
+  "reassigned_task_count": [
+   121.0,
+   139.0,
+   151.0
+  ],
+  "duplicate_results_dropped": [
+   140.0,
+   159.0,
+   174.0
+  ],
+  "worker_idle_time_ms_mean": [
+   6089.2,
+   7392.4,
+   7799.7
+  ],
+  "duplicate_executions": [
+   36.0,
+   47.0,
+   54.0
+  ],
+  "timeouts": [
+   159.0,
+   182.0,
+   195.0
+  ],
+  "result_retransmissions": [
+   214.0,
+   242.0,
+   266.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   4.0,
+   5.0,
+   6.0
+  ],
+  "redispatch_events": [
+   135.0,
+   152.0,
+   170.0
+  ],
+  "dispatches_total": [
+   1135.0,
+   1152.0,
+   1170.0
+  ]
+ },
+ "rto_200ms": {
+  "total_completion_time_s": [
+   10.076,
+   11.279,
+   11.843
+  ],
+  "reassigned_task_count": [
+   96.0,
+   112.0,
+   125.0
+  ],
+  "duplicate_results_dropped": [
+   113.0,
+   124.0,
+   135.0
+  ],
+  "worker_idle_time_ms_mean": [
+   10117.7,
+   11048.3,
+   11531.8
+  ],
+  "duplicate_executions": [
+   11.0,
+   14.0,
+   19.0
+  ],
+  "timeouts": [
+   109.0,
+   129.0,
+   137.0
+  ],
+  "result_retransmissions": [
+   223.0,
+   238.0,
+   249.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   4.0,
+   5.0,
+   5.0
+  ],
+  "redispatch_events": [
+   107.0,
+   126.0,
+   137.0
+  ],
+  "dispatches_total": [
+   1107.0,
+   1126.0,
+   1137.0
+  ]
+ },
+ "rto_400ms": {
+  "total_completion_time_s": [
+   15.745,
+   17.286,
+   20.317
+  ],
+  "reassigned_task_count": [
+   96.0,
+   105.0,
+   110.0
+  ],
+  "duplicate_results_dropped": [
+   94.0,
+   119.0,
+   129.0
+  ],
+  "worker_idle_time_ms_mean": [
+   15438.3,
+   16962.5,
+   19983.1
+  ],
+  "duplicate_executions": [
+   1.0,
+   6.0,
+   9.0
+  ],
+  "timeouts": [
+   107.0,
+   115.0,
+   129.0
+  ],
+  "result_retransmissions": [
+   214.0,
+   239.0,
+   262.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   3.0,
+   5.0,
+   5.0
+  ],
+  "redispatch_events": [
+   107.0,
+   113.0,
+   123.0
+  ],
+  "dispatches_total": [
+   1107.0,
+   1113.0,
+   1123.0
+  ]
+ },
+ "rto_800ms": {
+  "total_completion_time_s": [
+   26.357,
+   28.019,
+   37.042
+  ],
+  "reassigned_task_count": [
+   90.0,
+   99.0,
+   118.0
+  ],
+  "duplicate_results_dropped": [
+   103.0,
+   107.0,
+   124.0
+  ],
+  "worker_idle_time_ms_mean": [
+   26422.3,
+   27699.7,
+   36744.9
+  ],
+  "duplicate_executions": [
+   1.0,
+   3.0,
+   4.0
+  ],
+  "timeouts": [
+   99.0,
+   106.0,
+   135.0
+  ],
+  "result_retransmissions": [
+   217.0,
+   228.0,
+   248.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   4.0,
+   5.0,
+   6.0
+  ],
+  "redispatch_events": [
+   99.0,
+   104.0,
+   135.0
+  ],
+  "dispatches_total": [
+   1099.0,
+   1104.0,
+   1135.0
+  ]
+ },
+ "sweep_loss_00": {
+  "total_completion_time_s": [
+   1.201,
+   1.384,
+   1.526
+  ],
+  "reassigned_task_count": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "duplicate_results_dropped": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worker_idle_time_ms_mean": [
+   834.3,
+   942.1,
+   1037.7
+  ],
+  "duplicate_executions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "timeouts": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "result_retransmissions": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "redispatch_events": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "dispatches_total": [
+   1000.0,
+   1000.0,
+   1000.0
+  ]
+ },
+ "sweep_loss_02": {
+  "total_completion_time_s": [
+   2.076,
+   2.359,
+   2.653
+  ],
+  "reassigned_task_count": [
+   14.0,
+   20.0,
+   25.0
+  ],
+  "duplicate_results_dropped": [
+   10.0,
+   19.0,
+   32.0
+  ],
+  "worker_idle_time_ms_mean": [
+   1704.9,
+   2124.7,
+   2340.2
+  ],
+  "duplicate_executions": [
+   0.0,
+   0.0,
+   3.0
+  ],
+  "timeouts": [
+   15.0,
+   20.0,
+   26.0
+  ],
+  "result_retransmissions": [
+   30.0,
+   38.0,
+   52.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   2.0,
+   2.0,
+   4.0
+  ],
+  "redispatch_events": [
+   15.0,
+   20.0,
+   26.0
+  ],
+  "dispatches_total": [
+   1015.0,
+   1020.0,
+   1026.0
+  ]
+ },
+ "sweep_loss_05": {
+  "total_completion_time_s": [
+   4.296,
+   4.818,
+   5.503
+  ],
+  "reassigned_task_count": [
+   43.0,
+   47.0,
+   54.0
+  ],
+  "duplicate_results_dropped": [
+   37.0,
+   60.0,
+   69.0
+  ],
+  "worker_idle_time_ms_mean": [
+   3973.8,
+   4482.1,
+   5214.0
+  ],
+  "duplicate_executions": [
+   2.0,
+   3.0,
+   5.0
+  ],
+  "timeouts": [
+   48.0,
+   53.0,
+   56.0
+  ],
+  "result_retransmissions": [
+   86.0,
+   114.0,
+   132.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   3.0,
+   4.0,
+   4.0
+  ],
+  "redispatch_events": [
+   47.0,
+   51.0,
+   56.0
+  ],
+  "dispatches_total": [
+   1047.0,
+   1051.0,
+   1056.0
+  ]
+ },
+ "sweep_loss_10": {
+  "total_completion_time_s": [
+   9.411,
+   10.813,
+   13.394
+  ],
+  "reassigned_task_count": [
+   93.0,
+   105.0,
+   113.0
+  ],
+  "duplicate_results_dropped": [
+   114.0,
+   121.0,
+   137.0
+  ],
+  "worker_idle_time_ms_mean": [
+   9118.6,
+   10529.9,
+   13099.4
+  ],
+  "duplicate_executions": [
+   8.0,
+   12.0,
+   17.0
+  ],
+  "timeouts": [
+   110.0,
+   127.0,
+   131.0
+  ],
+  "result_retransmissions": [
+   219.0,
+   237.0,
+   258.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "redispatch_events": [
+   108.0,
+   121.0,
+   127.0
+  ],
+  "dispatches_total": [
+   1108.0,
+   1121.0,
+   1127.0
+  ]
+ },
+ "sweep_loss_15": {
+  "total_completion_time_s": [
+   17.508,
+   20.279,
+   21.009
+  ],
+  "reassigned_task_count": [
+   137.0,
+   167.0,
+   173.0
+  ],
+  "duplicate_results_dropped": [
+   200.0,
+   210.0,
+   220.0
+  ],
+  "worker_idle_time_ms_mean": [
+   17179.5,
+   20333.2,
+   20681.6
+  ],
+  "duplicate_executions": [
+   19.0,
+   27.0,
+   30.0
+  ],
+  "timeouts": [
+   175.0,
+   212.0,
+   213.0
+  ],
+  "result_retransmissions": [
+   383.0,
+   390.0,
+   397.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   5.0,
+   6.0,
+   7.0
+  ],
+  "redispatch_events": [
+   169.0,
+   201.0,
+   206.0
+  ],
+  "dispatches_total": [
+   1169.0,
+   1201.0,
+   1206.0
+  ]
+ },
+ "sweep_loss_20": {
+  "total_completion_time_s": [
+   30.252,
+   32.385,
+   37.175
+  ],
+  "reassigned_task_count": [
+   228.0,
+   241.0,
+   263.0
+  ],
+  "duplicate_results_dropped": [
+   271.0,
+   303.0,
+   339.0
+  ],
+  "worker_idle_time_ms_mean": [
+   30195.6,
+   32197.0,
+   36718.8
+  ],
+  "duplicate_executions": [
+   45.0,
+   49.0,
+   54.0
+  ],
+  "timeouts": [
+   310.0,
+   320.0,
+   355.0
+  ],
+  "result_retransmissions": [
+   553.0,
+   569.0,
+   610.0
+  ],
+  "bad_packets": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_transmissions_per_result": [
+   5.0,
+   7.0,
+   9.0
+  ],
+  "redispatch_events": [
+   292.0,
+   303.0,
+   341.0
+  ],
+  "dispatches_total": [
+   1292.0,
+   1303.0,
+   1341.0
+  ]
+ },
+ "crash_extra": {
+  "kill_to_first_timeout_ms": [
+   200.3,
+   201.6,
+   203.2
+  ],
+  "tasks_done_by_killed_worker": [
+   101.0,
+   102.0,
+   109.0
+  ],
+  "tasks_moved_off_killed_worker": [
+   2.0,
+   2.0,
+   2.0
+  ]
+ },
+ "dead_extra": {
+  "kill_to_first_timeout_ms": [
+   201.0,
+   204.1,
+   206.3
+  ],
+  "kill_to_declared_dead_s": [
+   3.0,
+   3.0,
+   3.01
+  ],
+  "tasks_moved_off_killed_worker": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "total_completion_time_s": [
+   7.069,
+   7.119,
+   7.182
+  ]
+ },
+ "n_runs": 90
+}
