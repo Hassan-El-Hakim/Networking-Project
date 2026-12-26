@@ -1,2 +1,0 @@
-epoch,kind,detail
-1797883701.167022,kill,"worker 1 hard-killed after 401 acks, right after a TASK_DISPATCH to it"

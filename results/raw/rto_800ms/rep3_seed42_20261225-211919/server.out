@@ -1,0 +1,7 @@
+[server] listening on 0.0.0.0:9000, waiting for 4 workers
+[server] probation after 2 timeouts, dead after 3.0 s of silence
+[server] worker 2 joined from 127.0.0.1:33789
+[server] worker 3 joined from 127.0.0.1:49009
+[server] worker 1 joined from 127.0.0.1:53297
+[server] worker 4 joined from 127.0.0.1:53895
+[server] done: 1000/1000 tasks in 28.781 s | reassigned_tasks=90 redispatch_events=102 max_per_task=3 duplicates_dropped=97 timeouts=103

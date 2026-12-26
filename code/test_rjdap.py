@@ -270,6 +270,36 @@ class HubHeartbeatTest(unittest.TestCase):
             srv.kill(); srv.wait()
             shutil.rmtree(tmp, ignore_errors=True)
 
+class DuplicateIdTest(unittest.TestCase):
+    def test_second_worker_with_same_id_is_rejected(self):
+        import os, socket, subprocess, sys, tempfile, time
+        from common import pack_msg, WORKER_JOIN
+        here = os.path.dirname(os.path.abspath(__file__))
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        probe.bind(("127.0.0.1", 0))
+        port = probe.getsockname()[1]
+        probe.close()
+        with tempfile.TemporaryDirectory() as tmp:
+            server = subprocess.Popen(
+                [sys.executable, os.path.join(here, "server.py"), "--port", str(port), "--out", tmp],
+                stdout=subprocess.DEVNULL, cwd=tmp)
+            a = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            b = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            try:
+                time.sleep(1.0)
+                join = pack_msg(WORKER_JOIN, 1, 0, 0, b"", 0)
+                a.settimeout(2.0)
+                a.sendto(join, ("127.0.0.1", port))
+                self.assertTrue(a.recvfrom(2048))
+                b.settimeout(0.5)
+                b.sendto(join, ("127.0.0.1", port))
+                with self.assertRaises(socket.timeout):
+                    b.recvfrom(2048)
+            finally:
+                a.close()
+                b.close()
+                server.kill()
+                server.wait()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

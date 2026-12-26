@@ -8,6 +8,7 @@ delayed_acks     Delayed ACKs: netem delay 150ms on hub outbound
     sudo tc qdisc add dev lo parent 1:3 handle 30: netem delay 150ms
     sudo tc filter add dev lo protocol ip parent 1:0 prio 3 u32 match ip sport 9000 0xffff flowid 1:3
     proxy: python netem_proxy.py --down-delay 150
+worker_crash_dead Worker Crash (long): worker 1 killed at 20%, run lasts > 3 s so the hub declares it DEAD
 robustness       Extra: loss 5% + duplicate 5% + corrupt 2% (both directions)
     sudo tc qdisc add dev lo root netem loss 5% duplicate 5% corrupt 2%
     proxy: python netem_proxy.py --up-loss 5 --up-dup 5 --up-corrupt 2 --down-loss 5 --down-dup 5 --down-corrupt 2
@@ -43,9 +44,3 @@ sweep_loss_15    Loss sweep: netem loss 15%
 sweep_loss_20    Loss sweep: netem loss 20%
     sudo tc qdisc add dev lo root netem loss 20%
     proxy: python netem_proxy.py --up-loss 20 --down-loss 20
-
-# ---- manual use (Linux, root) ----
-# apply:   sudo ./netem_apply.sh severe_loss | delayed_acks | loss <pct> | robustness
-# remove:  sudo ./netem_clear.sh        (= sudo tc qdisc del dev lo root)
-# capture: sudo tcpdump -i lo -U -w capture.pcap udp and port 9000
-# Windows development alternative: Clumsy (https://jagt.github.io/clumsy/) or netem_proxy.py

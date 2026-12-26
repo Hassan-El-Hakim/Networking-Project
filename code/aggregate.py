@@ -18,6 +18,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+from common import unpack_msg
+from pcap_tools import read_pcap
+
+
 def read_rows(path):
     try:
         with open(path, newline="") as f:
@@ -109,7 +113,11 @@ def collect_run(run_dir):
             m["proxy_%s_rx" % d] = st[d]["rx"]
             m["proxy_%s_corrupted" % d] = st[d]["corrupted"]
             m["proxy_%s_duplicated" % d] = st[d]["duplicated"]
-    m["pcap"] = int(os.path.exists(os.path.join(run_dir, "capture_%s.pcap" % tag)))
+    cap = os.path.join(run_dir, "capture_%s.pcap" % tag)
+    m["pcap"] = int(os.path.exists(cap))
+    # Datagrams on the wire that fail RJDAP validation.  With real netem the kernel's UDP
+    # checksum drops them before the application, so bad_packets alone cannot see them.
+    m["corrupt_in_capture"] = sum(1 for p in read_pcap(cap) if unpack_msg(p[5]) is None) if m["pcap"] else ""
     return m
 
 
@@ -147,7 +155,10 @@ def check(m):
         r.append((m["workers_clean_exit"] == m["worker_summaries"] and m["worker_summaries"] >= 4,
                   "all workers exited cleanly (%d summaries)" % m["worker_summaries"]))
     elif sc == "robustness":
-        r.append((m["bad_packets"] > 0, "corrupted datagrams detected by checksum (%d bad_packets)" % m["bad_packets"]))
+        seen = m["corrupt_in_capture"] or 0
+        r.append((seen > 0 or m["bad_packets"] > 0,
+                  "corruption injected and rejected (%d invalid datagrams in capture, %d reached the hub)"
+                  % (seen, m["bad_packets"])))
     return r
 
 
@@ -162,15 +173,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=os.path.join(HERE, "..", "results", "raw"))
     ap.add_argument("--out", default=os.path.join(HERE, "..", "results"))
+    ap.add_argument("--backend", choices=["tc", "proxy"], help="use only runs from this backend")
     a = ap.parse_args()
     runs = []
     for d in sorted(glob.glob(os.path.join(a.raw, "*", "rep*"))):
         if os.path.exists(os.path.join(d, "run_info.json")):
             m = collect_run(d)
+            if a.backend and m["backend"] not in (a.backend, "none"):   # "none" = baseline_direct
+                continue
             json.dump(m, open(os.path.join(d, "metrics.json"), "w"), indent=1)
             runs.append(m)
     if not runs:
         sys.exit("no runs found under %s" % a.raw)
+    if {"tc", "proxy"} <= {m["backend"] for m in runs}:
+        sys.exit("tc and proxy runs are mixed: choose one with --backend tc or --backend proxy")
     os.makedirs(a.out, exist_ok=True)
     cols = []
     for m in runs:
@@ -184,7 +200,8 @@ def main():
 
     metrics = ["total_completion_time_s", "reassigned_task_count", "redispatch_events",
                "duplicate_results_dropped", "timeouts", "worker_idle_time_ms_mean",
-               "duplicate_executions", "result_retransmissions", "bad_packets", "dispatches_total"]
+               "duplicate_executions", "result_retransmissions", "bad_packets", "dispatches_total",
+               "corrupt_in_capture"]
     scen = []
     for m in runs:
         if m["scenario"] not in scen:

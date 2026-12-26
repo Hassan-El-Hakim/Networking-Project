@@ -1,4 +1,3 @@
-Slide deck (9 slides) - "RJDAP - Final Presentation".
-It was built in the Claude Slides editor; slide source (HTML + CSS) is in source/project/.
-To submit it: open the deck, Share > Export > PowerPoint (or PDF) and save the file here as RJDAP_slides.pptx / .pdf.
-Speaker notes for each slide are inside the slides (<aside>) and follow docs/demo_video_script.md.
+RJDAP_slides.pptx : the final presentation (9 slides, speaker notes follow docs/demo_video_script.md).
+source/           : HTML + CSS source of the earlier slide-editor version, with the same text.
+build_slides.js   : rebuilds the .pptx (NODE_PATH=$(npm root -g) node build_slides.js).

@@ -1,0 +1,4 @@
+epoch,kind,detail
+1798225680.146986,tc,tc qdisc add dev lo root handle 1: prio
+1798225680.148785,tc,tc qdisc add dev lo parent 1:3 handle 30: netem delay 150ms
+1798225680.150416,tc,tc filter add dev lo protocol ip parent 1:0 prio 3 u32 match ip sport 9000 0xffff flowid 1:3

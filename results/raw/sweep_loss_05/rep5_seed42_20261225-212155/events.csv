@@ -1,0 +1,2 @@
+epoch,kind,detail
+1798226515.288921,tc,tc qdisc add dev lo root netem loss 5%

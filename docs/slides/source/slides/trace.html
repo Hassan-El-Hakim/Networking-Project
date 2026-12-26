@@ -1,7 +1,7 @@
 <section id="trace" class="dark">
-<h2>Recovery in the capture: a lost ACK</h2>
-<p class="mono">0.000 ms  H→W  TASK_DISPATCH  task=13 attempt=1<br>1.294 ms  W→H  TASK_RESULT    task=13 attempt=1<br>1.348 ms  H→W  ACK_RESULT     <span class="bad">** DROPPED by netem **</span><br>109.111 ms  W→H  TASK_RESULT    task=13 attempt=1 <span class="bad">[RETX]</span><br>109.287 ms  H→W  ACK_RESULT     task=13 attempt=1</p>
-<p>The worker's timer fires after 108 ms and resends with the RETX flag. The hub sees Task_ID 13 is already complete, re-ACKs and counts one duplicate. Registered once, computed once.</p>
-<p class="small">Source: results/pcap_excerpts, severe_loss run 1 (pcap plus drop log)</p>
-<aside>Show this live in Wireshark with rjdap.lua if time allows. Point at the missing ACK, the RETX flag, and the final ACK. Also mention reordering: every datagram is self-describing and keyed by Task_ID and Attempt, so order does not matter.</aside>
+<h2>Recovery in the capture: two lost ACKs</h2>
+<p class="mono">0.000 ms  H→W  TASK_DISPATCH  task=0 attempt=1<br>0.478 ms  W→H  TASK_RESULT    task=0 attempt=1<br>0.608 ms  H→W  ACK_RESULT     <span class="bad">** LOST **</span><br>207.917 ms  W→H  TASK_RESULT    task=0 attempt=1 <span class="bad">[RETX]</span><br>208.428 ms  H→W  ACK_RESULT     <span class="bad">** LOST **</span><br>612.857 ms  W→H  TASK_RESULT    task=0 attempt=1 <span class="bad">[RETX]</span><br>613.198 ms  H→W  ACK_RESULT     task=0 attempt=1</p>
+<p>The worker resends after about 207 ms, doubles its timer, and resends again about 405 ms later. The hub already has Task_ID 0: it counts two duplicates and ACKs again. Registered once, computed once.</p>
+<p class="small">Source: results/pcap_excerpts, severe_loss run 1 (capture plus sender logs)</p>
+<aside>Show this live in Wireshark with rjdap.lua if time allows. Point at the two missing ACKs, the RETX flag, the doubled wait, and the final ACK. netem drops never appear in a capture, so the lost ACKs come from the hub send log. Also mention reordering: every datagram is self-describing and keyed by Task_ID and Attempt, so order does not matter.</aside>
 </section>

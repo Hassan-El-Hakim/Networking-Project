@@ -4,10 +4,10 @@
 <img src="/_blob/02c648a95ad3b42ac21155405f2e978e" alt="Line chart of reassigned task count rising with packet loss from 0 to 20 percent" width="800" height="556" style="object-fit:contain">
 <div style="flex:1">
 <p class="big">N·(p + p²)</p>
-<p>A task is reassigned when its dispatch is lost (p) or its result and the retransmission are both lost (p²).</p>
-<p>At 10 % loss: model 110, measured 109 (99–124).</p>
-<p class="small">Each timeout idles one of four workers for an RTO, so time grows faster than linearly: 1.4 s at 0 % to 32 s at 20 %.</p>
+<p>A task is reassigned when its dispatch is lost (p), or its result is lost and not repaired in time (≈ p²).</p>
+<p>At 10 % loss: model 110, measured 117 (107–134).</p>
+<p class="small">Each timeout idles one of four workers for an RTO, so time grows faster than linearly: 0.28 s at 0 % to 33 s at 20 %.</p>
 </div>
 </div>
-<aside>Explain why the curve looks like this and why the model fits within 10 percent at every loss level. Variance is about the square root of N·p, roughly 10 tasks.</aside>
+<aside>Explain why the curve looks like this and why the model fits within 7 percent from 5 percent loss upward. Variance is about the square root of N·p, roughly 10 tasks.</aside>
 </section>

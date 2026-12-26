@@ -1,2 +1,0 @@
-[proxy] 127.0.0.1:9100 -> 127.0.0.1:9000  up={'loss': 20.0, 'delay': 0.0, 'jitter': 0.0, 'dup': 0.0, 'corrupt': 0.0} down={'loss': 20.0, 'delay': 0.0, 'jitter': 0.0, 'dup': 0.0, 'corrupt': 0.0}
-[proxy] stats: {"up": {"rx": 1774, "dropped": 350, "delivered": 1424, "duplicated": 0, "corrupted": 0}, "down": {"rx": 2837, "dropped": 581, "delivered": 2256, "duplicated": 0, "corrupted": 0}}

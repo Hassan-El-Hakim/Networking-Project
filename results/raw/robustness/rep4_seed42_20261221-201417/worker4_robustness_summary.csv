@@ -1,2 +1,0 @@
-worker_id,tasks_executed,compute_time_ms,worker_idle_time_ms,result_retransmissions,max_transmissions_per_result,gave_up,duplicate_dispatches_received,final_result_rto_ms,stale_tasks_dropped,hub_heartbeats_received
-4,181,224.7,5306.4,29,3,0,0,200.0,0,5

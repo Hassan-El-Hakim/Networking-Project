@@ -16,7 +16,7 @@ code/      protocol (common.py, server.py, worker.py), software netem (netem_pro
 results/   raw/<scenario>/rep<k>_seed<S>_<timestamp>/ (every packet log, per-task CSV, pcaps, run_info.json) ;
            all_runs.csv ; scenario_summary.csv (min/median/max) ; acceptance_report.txt ; plots/ ; pcap_excerpts/ ; netem_commands.txt
 docs/      RJDAP_RFC_Final.pdf/.docx (Mini-RFC, 7 pages) ; RJDAP_Technical_Report.pdf/.docx (report, 6 pages) ;
-           slides/ (9-slide deck source + export instructions) ; demo_video_script.md ; phase1/ (proposal + RFC draft)
+           slides/ (RJDAP_slides.pptx, 9 slides, + HTML source) ; demo_video_script.md ; phase1/ (proposal + RFC draft)
 All deliverables by phase: Phase 1 = docs/phase1, code/run_baseline.*, README ; Phase 2 = code + results + RFC ;
 Phase 3 = final RFC, report, slides, demo script, git history (git log).
 
@@ -25,7 +25,7 @@ Python 3.8+ (Linux or Windows), standard library only for the protocol and the e
 matplotlib only for make_plots.py.  Real netem needs Linux + root + iproute2 (tc) + tcpdump.
 
 4. QUICK START (from code/)
-  python3 -m unittest -v test_rjdap          17 unit + integration tests (about 35 s)
+  python3 -m unittest -v test_rjdap          18 unit + integration tests (about 35 s)
   python3 demo.py                            live demo: 10 % loss, prints metrics and annotated pcap traces
   python3 demo.py --scenario worker_crash    (also: baseline, delayed_acks, robustness)
   ./run_baseline.sh                          Phase 1 baseline script (1,000 tasks, no impairment)
@@ -46,19 +46,17 @@ netem commands (Linux, <IF>=lo): see results/netem_commands.txt, netem_apply.sh,
                  tc filter add dev <IF> protocol ip parent 1:0 prio 3 u32 match ip sport 9000 0xffff flowid 1:3
   Remove       : sudo tc qdisc del dev <IF> root          Windows development: Clumsy, or netem_proxy.py
 
-6. RESULTS SUMMARY (median of 5 runs; 90 runs, all pass; details in results/ and the report)
-baseline 1.64 s | worker_crash 1.19 s, 2 reassigned, detected ~200 ms after kill | worker_crash_dead: declared dead 3.0 s after kill
-severe_loss 10.6 s, 109 reassigned, 126 duplicate results dropped, none counted twice | delayed_acks 38.7 s, 0 retransmissions
+6. RESULTS SUMMARY (real tc netem; median of 5 runs; 90 runs, all pass; details in results/ and the report)
+baseline 0.283 s | worker_crash 0.73 s, 2 reassigned, detected 200 ms after kill | worker_crash_dead: declared dead 3.0 s after kill
+severe_loss 11.4 s, 106 reassigned, 127 duplicate results dropped, none counted twice | delayed_acks 38.2 s, 0 retransmissions
 
-7. IMPORTANT - HOW THE INCLUDED RESULTS WERE PRODUCED / WHAT TO DO BEFORE SUBMITTING
-- The included data was produced on a single-core Linux container whose kernel has NO netem module, so impairment came from
-  code/netem_proxy.py (same parameters, per direction, seeded). pcaps: capture_<scenario>.pcap is written by the proxy at its
-  egress; capture_lo_<scenario>.pcap is a REAL tcpdump capture of both legs on lo. The tc code path is implemented but untested.
-- Re-run on your Linux VM:  sudo ./run_experiments.sh --scenarios all   then update the numbers in docs (build_rfc.js /
-  build_report.js read docs/rfc_data.json - regenerate it with the snippet in docs/README_docs.txt) and in the slides.
-- Windows was not tested (the Python code is portable; run_experiments.sh is bash-only, use run_experiments.py).
-- The commit history in git was assembled when the project was packaged (grouped by component, authored today); keep committing
-  your own work on top of it. pcaps of the extra scenarios are kept for repetitions 1-2 only (results/raw/README_pcaps.txt).
+7. HOW THE INCLUDED RESULTS WERE PRODUCED
+- Linux under WSL2 (kernel 6.18.58.1-microsoft-standard-WSL2), Python 3.14.4, 12 logical CPUs, loopback.
+- Real tc netem (sudo ./run_experiments.sh --scenarios all). One tcpdump capture per run: capture_<scenario>.pcap
+  (none for baseline_direct). netem-dropped datagrams appear in the sender logs, not in the capture.
+- netem loss is not seeded, so loss patterns differ between reruns. Task seed is 42.
+- The reported measurements do not cover native Windows (run_experiments.sh is bash; use run_experiments.py there).
+- Commit history: the earlier commits were grouped by component when the project was packaged.
 
 8. WHAT IS ORIGINAL (see Mini-RFC section 1.1)
 M1 attempt echo + RETX flag (Karn-safe RTO) | M2 descriptor-only tasks + result cache | M3 piggybacked control flags |

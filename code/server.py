@@ -132,6 +132,8 @@ def main():
 
     print("[server] listening on %s:%d, waiting for %d workers"
           % (args.host, args.port, args.expect))
+    print("[server] probation after %d timeouts, dead after %.1f s of silence"
+          % (args.probation_after, args.dead_after))
 
     try:
         while len(completed) < args.tasks:
@@ -159,10 +161,13 @@ def main():
                                             "busy": None, "consec_to": 0,
                                             "est": RtoEstimator(args.min_rto, args.min_rto, args.max_rto)}
                             print("[server] worker %d joined from %s:%d" % (wid, addr[0], addr[1]))
+                        elif workers[wid]["addr"] != addr and workers[wid]["state"] != "dead":
+                            print("[server] rejected duplicate worker id %d from %s:%d" % (wid, addr[0], addr[1]))
                         else:
                             workers[wid]["addr"] = addr
                             heard_from(workers[wid], wid, now)
-                        send(HEARTBEAT, wid, 0, 0, addr, flags=FLAG_JOIN_OK)
+                        if workers[wid]["addr"] == addr:
+                            send(HEARTBEAT, wid, 0, 0, addr, flags=FLAG_JOIN_OK)
                     elif wid in workers:
                         w = workers[wid]
                         heard_from(w, wid, now)

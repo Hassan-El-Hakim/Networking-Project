@@ -1,5 +1,5 @@
-Task 10 in rep1_seed42_20261221-201021
-    0.000 ms  [pcap ] H->W  TASK_DISPATCH worker=2 task=10 attempt=1 flags=[] len=30 seed=42 start=20000 count=2000 bits=12
-    8.964 ms  [wkr  ] EVENT EXEC worker=2 attempt=1 4.662 ms
-    9.051 ms  [pcap ] W->H  TASK_RESULT   worker=2 task=10 attempt=1 flags=[] len=26 found=0 nonce=0 hashes=2000
-  160.085 ms  [pcap ] H->W  ACK_RESULT    worker=2 task=10 attempt=1 flags=[] len=13
+Task 10 in rep1_seed42_20261225-210800
+    0.000 ms  [pcap ] H->W  TASK_DISPATCH worker=4 task=10 attempt=1 flags=[] len=30 seed=42 start=20000 count=2000 bits=12
+    2.100 ms  [wkr  ] EVENT EXEC worker=4 attempt=1 1.715 ms
+    2.125 ms  [pcap ] W->H  TASK_RESULT   worker=4 task=10 attempt=1 flags=[] len=26 found=0 nonce=0 hashes=2000
+  152.313 ms  [pcap ] H->W  ACK_RESULT    worker=4 task=10 attempt=1 flags=[] len=13

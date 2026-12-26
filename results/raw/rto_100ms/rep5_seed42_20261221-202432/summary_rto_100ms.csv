@@ -1,2 +1,0 @@
-tasks_total,tasks_completed,total_completion_time_s,reassigned_task_count,redispatch_events,max_redispatches_per_task,duplicate_results_dropped,timeouts,bad_packets,bad_results,rtt_samples_used,rtt_samples_skipped,dispatches_total,results_received,acks_sent,workers_probation_events,workers_dead_events,workers_revived_events,bytes_tx,bytes_rx,aborted
-1000,1000,8.105,151,170,3,174,195,0,0,934,34,1170,1174,1174,7,0,7,51350,30992,

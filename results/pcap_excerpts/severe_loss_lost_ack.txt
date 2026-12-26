@@ -1,9 +1,13 @@
-Task 13 in rep1_seed42_20261221-200910
-    0.000 ms  [pcap ] H->W  TASK_DISPATCH worker=1 task=13 attempt=1 flags=[] len=30 seed=42 start=26000 count=2000 bits=12
-    1.269 ms  [wkr  ] EVENT EXEC worker=1 attempt=1 1.220 ms
-    1.294 ms  [pcap ] W->H  TASK_RESULT   worker=1 task=13 attempt=1 flags=[] len=26 found=0 nonce=0 hashes=2000
-    1.348 ms  [netem] H->W  ACK_RESULT    worker=1  ** DROPPED by netem **
-  109.011 ms  [wkr  ] EVENT RETX worker=1 attempt=1 try 2
-  109.111 ms  [pcap ] W->H  TASK_RESULT   worker=1 task=13 attempt=1 flags=[RETX] len=26 found=0 nonce=0 hashes=2000
-  109.287 ms  [pcap ] H->W  ACK_RESULT    worker=1 task=13 attempt=1 flags=[] len=13
-  109.315 ms  [hub  ] EVENT DUPLICATE_DROPPED worker=1 attempt=1 
+Task 0 in rep1_seed42_20261225-210654
+    0.000 ms  [pcap ] H->W  TASK_DISPATCH worker=2 task=0 attempt=1 flags=[] len=30 seed=42 start=0 count=2000 bits=12
+    0.455 ms  [wkr  ] EVENT EXEC worker=2 attempt=1 0.271 ms
+    0.478 ms  [pcap ] W->H  TASK_RESULT   worker=2 task=0 attempt=1 flags=[] len=26 found=1 nonce=415 hashes=416
+    0.608 ms  [netem] H->W  ACK_RESULT    worker=2 attempt=1  ** LOST: sent, not in capture **
+  207.917 ms  [pcap ] W->H  TASK_RESULT   worker=2 task=0 attempt=1 flags=[RETX] len=26 found=1 nonce=415 hashes=416
+  208.155 ms  [wkr  ] EVENT RETX worker=2 attempt=1 try 2
+  208.428 ms  [netem] H->W  ACK_RESULT    worker=2 attempt=1  ** LOST: sent, not in capture **
+  208.445 ms  [hub  ] EVENT DUPLICATE_DROPPED worker=2 attempt=1 
+  612.857 ms  [pcap ] W->H  TASK_RESULT   worker=2 task=0 attempt=1 flags=[RETX] len=26 found=1 nonce=415 hashes=416
+  613.057 ms  [wkr  ] EVENT RETX worker=2 attempt=1 try 3
+  613.198 ms  [pcap ] H->W  ACK_RESULT    worker=2 task=0 attempt=1 flags=[] len=13
+  613.291 ms  [hub  ] EVENT DUPLICATE_DROPPED worker=2 attempt=1 

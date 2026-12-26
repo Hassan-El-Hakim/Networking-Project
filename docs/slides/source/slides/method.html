@@ -2,8 +2,8 @@
 <h2>How we tested it</h2>
 <div class="cols">
 <div class="card"><h3>Required scenarios</h3><p>Baseline · worker crash (SIGKILL mid-run) · 10 % loss · 150 ms delayed ACKs</p><p class="small">Plus loss sweep, timeout study, robustness, ablation.</p></div>
-<div class="card"><h3>Method</h3><p>1,000 tasks, 4 workers. 5 repetitions each, 90 runs, fixed seeds, min/median/max.</p><p class="small">Every packet logged; pcaps for every run.</p></div>
-<div class="card"><h3>Honest caveat</h3><p>This kernel had no netem module, so impairment came from our UDP proxy with the same parameters. The tc scripts are included.</p></div>
+<div class="card"><h3>Method</h3><p>1,000 tasks, 4 workers. 5 repetitions each, 90 runs, fixed task seed, min/median/max.</p><p class="small">Every packet logged; pcaps for every run.</p></div>
+<div class="card"><h3>Testbed</h3><p>Real tc netem on Linux loopback (WSL2), Python 3.14, one tcpdump capture per run.</p><p class="small">One machine; netem loss is not seeded.</p></div>
 </div>
-<aside>Be upfront: numbers come from the user-space netem equivalent on a single-core container; tc commands are in the README and run_experiments.py --impair tc.</aside>
+<aside>All numbers come from kernel netem on one WSL2 machine over loopback. The exact tc commands are in results/netem_commands.txt and in each run_info.json.</aside>
 </section>
