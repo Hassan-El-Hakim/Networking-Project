@@ -3,7 +3,7 @@ CSE361 Computer Networks Major Task, Fall 2026 - Project 2 - Group 6 - FINAL (PH
 
 VIDEO LINKS (access: anyone with the link can view)
 Phase 1 prototype demo : https://drive.google.com/drive/folders/1tbqnJVnmzY_JrCySHMQ20SLEOneib6Fg?usp=drive_link
-FINAL demo video (<=10 min): <<< PASTE THE LINK HERE AFTER RECORDING - script and commands: docs/demo_video_script.md >>>
+FINAL demo video (<=10 min): https://drive.google.com/drive/u/1/folders/1iBDWv2lwMRY_3-qfLkqELmtOeLERebNZ
 
 1. WHAT RJDAP IS
 A UDP protocol in which a Command Hub dispatches 1,000 stateless hash-search tasks to 4 workers and registers every
