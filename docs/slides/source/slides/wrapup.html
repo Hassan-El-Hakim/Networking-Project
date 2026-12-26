@@ -1,9 +1,0 @@
-<section id="wrapup" class="dark">
-<h2>Limits and what we would do next</h2>
-<div class="cols">
-<div class="card"><h3>Limits</h3><ul><li>One task in flight per worker caps throughput under delay</li><li>No authentication; 16-bit checksum only</li><li>Single hub; measured on one machine over loopback</li></ul></div>
-<div class="card"><h3>Next</h3><ul><li>Dispatch window sized to RTT / compute time</li><li>Keyed MAC in the reserved flag bits</li><li>Seeded netem, real links, native Windows runs</li></ul></div>
-</div>
-<p style="margin-top:44px"><b>Takeaway:</b> small header, adaptive timers and an idempotent hub give exactly-once results; loss costs time, never correctness.</p>
-<aside>Close with the takeaway and invite questions. Code, results, RFC and report are in the repository.</aside>
-</section>
